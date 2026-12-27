@@ -2,7 +2,7 @@
 
 A tiny 2-bit loading bar for your Mac's menu bar, next to the notch. A little guy sprints along a timeline while you build, test, install or push, from any terminal, editor or coding agent, and confetti drops when you ship. No Xcode or setup needed.
 
-![Timeline](docs/timeline.png)
+![Hop running, landing with sparks, then PUSHED!](docs/demo.png)
 
 ![Character select](docs/picker.png)
 
@@ -42,16 +42,6 @@ It downloads the ready-built app into `~/Applications` and starts it. Run it aga
 
 To use the zsh add-on after a manual install, copy `hop.zsh` from the download into a folder named `.hop` in your home folder.
 
-### Or build it yourself
-
-This needs Apple's Command Line Tools (`xcode-select --install`), not the full Xcode app.
-
-```sh
-git clone https://github.com/EagleEyeIElover/hop.git
-cd hop
-sh install.sh
-```
-
 Click the little head in the menu bar to pick a runner or try a demo.
 
 Hop asks for **Accessibility** access. It only uses it to see where the front app's menus end, so it can fit on the left of the camera.
@@ -88,6 +78,16 @@ hop-run task sleep 5
 Builds are detected without this. The hooks add the pacing runner while Claude Code is working on a reply, and need `python3`, which comes with the Command Line Tools.
 
 Merge the `hooks` from [claude-hooks.json](claude-hooks.json) into `~/.claude/settings.json`. If you already have hooks, add these alongside them instead of replacing the file.
+
+## Build from source (developers only)
+
+Not needed if you installed Hop with the steps above. To change the code and rebuild it, you need Apple's Command Line Tools (`xcode-select --install`), not the full Xcode app.
+
+```sh
+git clone https://github.com/EagleEyeIElover/hop.git
+cd hop
+sh install.sh
+```
 
 ## Uninstall
 

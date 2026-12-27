@@ -930,7 +930,7 @@ if args.first == "sharing" {
         let geo = Geometry(width: 1470, notchLeft: 646, notchRight: 825, barHeight: 32,
                            slot: Double(ProcessInfo.processInfo.environment["HOP_SLOT"] ?? "").map { CGFloat($0) } ?? 118)
         let view = ZStack(alignment: .topLeading) {
-            Color(white: 0.75)
+            Color(white: ProcessInfo.processInfo.environment["HOP_DARK"] == nil ? 0.94 : 0.13)
             Rectangle().fill(.black).frame(width: 179, height: 32).offset(x: 646)
             Overlay(model: model, geo: geo, frozen: t0.addingTimeInterval(secs))
         }.frame(width: 1470, height: 460)
