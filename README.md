@@ -17,6 +17,13 @@ A tiny 2-bit loading bar for your Mac's menu bar, next to the notch. A little gu
 
 ## Download and install
 
+> [!IMPORTANT]
+> **macOS will block Hop if you download it in a browser, and it asks for permission.**
+> - Hop isn't notarized by Apple. To allow it, open it once, then go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
+> - Hop asks for **Accessibility** access so it can fit beside the camera. Turn it on under **System Settings > Privacy & Security > Accessibility**.
+>
+> The Terminal command below avoids the block, but Hop still asks for Accessibility.
+
 Needs macOS 13 or later, on Apple silicon or Intel. Designed for MacBooks with a notch. **You don't need Xcode or any developer tools.**
 
 Open Terminal, paste this and press Return:
