@@ -762,7 +762,23 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var item: NSStatusItem!
     var timer: Timer?
 
+    var watcher = Watcher()
+    var watchTimer: Timer?
+    var watched = 0
+
+    // Animate whatever is building, testing or installing, however it was started.
+    func watch() {
+        let busy = model.job.map { !$0.kind.words && $0.end == nil } ?? false
+        guard let change = watcher.tick(runningKinds(), busy: busy) else { return }
+        if change.action == "start" { watched += 1 }
+        let id = "proc-\(watched)"
+        // If a wrapper or hook has taken over since, leave its job alone.
+        if change.action == "done" && !(model.job?.id == id && model.job?.end == nil) { return }
+        event(change.action, change.kind, id)
+    }
+
     func applicationDidFinishLaunching(_ note: Notification) {
+        watchTimer = Timer.scheduledTimer(withTimeInterval: 0.7, repeats: true) { [weak self] _ in self?.watch() }
         panel = Panel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         panel.level = .statusBar
         panel.backgroundColor = .clear
@@ -932,6 +948,10 @@ if args.first == "sharing" {
         try! NSBitmapImageRep(cgImage: r.cgImage!).representation(using: .png, properties: [:])!
             .write(to: URL(fileURLWithPath: args[1]))
     }
+} else if args.first == "classify" {
+    print(classify(Array(args.dropFirst())) ?? "-")          // hop classify <command line>
+} else if args.first == "detect" {
+    print(runningKinds().sorted().joined(separator: " "))    // hop detect: what is running now
 } else if let action = args.first {
     guard ["start", "done", "fail"].contains(action), args.count >= 2 else {
         print("usage: hop start|done|fail <\(kinds.keys.sorted().joined(separator: "|"))> [id]")

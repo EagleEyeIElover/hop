@@ -4,6 +4,7 @@ HOP_BIN="$HOME/Applications/Hop.app/Contents/MacOS/Hop"
 # hop-run <kind> <command...>   e.g. hop-run task sleep 5
 hop-run() {
   local kind=$1; shift
+  [[ -n $CLAUDECODE ]] && { "$@"; return }   # Hop spots agent commands by itself
   local id="$$-$RANDOM" result=fail
   "$HOP_BIN" start $kind $id 2>/dev/null
   {
@@ -31,7 +32,7 @@ git() {
   esac
 }
 
-_hop_pkg() {
+hop-pkg() {
   local tool=$1; shift
   local a="$1"; [[ $a == run ]] && a="$2"
   case $a in
@@ -41,10 +42,10 @@ _hop_pkg() {
     *) command $tool "$@" ;;
   esac
 }
-npm()   { _hop_pkg npm "$@" }
-pnpm()  { _hop_pkg pnpm "$@" }
-yarn()  { _hop_pkg yarn "$@" }
-bun()   { _hop_pkg bun "$@" }
-cargo() { _hop_pkg cargo "$@" }
-swift() { _hop_pkg swift "$@" }
+npm()   { hop-pkg npm "$@" }
+pnpm()  { hop-pkg pnpm "$@" }
+yarn()  { hop-pkg yarn "$@" }
+bun()   { hop-pkg bun "$@" }
+cargo() { hop-pkg cargo "$@" }
+swift() { hop-pkg swift "$@" }
 make()  { hop-run build command make "$@" }

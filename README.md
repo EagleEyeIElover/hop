@@ -1,6 +1,6 @@
 # Hop
 
-A tiny 2-bit loading bar for your Mac's menu bar, next to the notch. A little guy sprints along a timeline while you build, push or wait on Claude Code, and confetti drops when you ship.
+A tiny 2-bit loading bar for your Mac's menu bar, next to the notch. A little guy sprints along a timeline while you build, test, install or push, from any terminal, editor or coding agent, and confetti drops when you ship. No Xcode or setup needed.
 
 ![Timeline](docs/timeline.png)
 
@@ -17,33 +17,54 @@ A tiny 2-bit loading bar for your Mac's menu bar, next to the notch. A little gu
 
 ## Download and install
 
-Needs macOS 13 or later (built on macOS 26). Designed for MacBooks with a notch.
+Needs macOS 13 or later, on Apple silicon or Intel. Designed for MacBooks with a notch. **You don't need Xcode or any developer tools.**
 
-1. Install Apple's command line tools (skip if you have them):
+Open Terminal, paste this and press Return:
 
-   ```sh
-   xcode-select --install
-   ```
+```sh
+curl -fsSL https://raw.githubusercontent.com/EagleEyeIElover/hop/main/get.sh | sh
+```
 
-2. Download and build:
+It downloads the ready-built app into `~/Applications` and starts it. Run it again to update.
 
-   ```sh
-   git clone https://github.com/EagleEyeIElover/hop.git
-   cd hop
-   sh install.sh
-   ```
+### Or download by hand
 
-   Or use **Code > Download ZIP** on this page, unzip it, and run `sh install.sh` inside the folder.
+1. Download [Hop.zip](https://github.com/EagleEyeIElover/hop/releases/latest/download/Hop.zip) and unzip it.
+2. Move `Hop.app` into the `Applications` folder inside your home folder (create it if it isn't there).
+3. Open it. Hop isn't notarized by Apple, so macOS blocks it the first time: go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
 
-This builds `~/Applications/Hop.app` and starts it. Click the little head in the menu bar to pick a runner or try a demo.
+To use the zsh add-on after a manual install, copy `hop.zsh` from the download into a folder named `.hop` in your home folder.
+
+### Or build it yourself
+
+This needs Apple's Command Line Tools (`xcode-select --install`), not the full Xcode app.
+
+```sh
+git clone https://github.com/EagleEyeIElover/hop.git
+cd hop
+sh install.sh
+```
+
+Click the little head in the menu bar to pick a runner or try a demo.
 
 Hop asks for **Accessibility** access. It only uses it to see where the front app's menus end, so it can fit on the left of the camera.
 
 Hop does not start at login by itself. To do that, add `~/Applications/Hop.app` under System Settings > General > Login Items.
 
-## Animate your terminal commands (zsh)
+## Automatic detection
 
-Add this to `~/.zshrc`, then open a new terminal:
+Once Hop is running, it spots builds, tests and installs by watching the processes on your Mac, so it works from any terminal, shell, editor or coding agent with no setup. It knows Xcode, Swift, C/C++ (clang, gcc, make, cmake, ninja), Rust, Go, Java and Kotlin (javac, Gradle, Maven), npm/pnpm/yarn/bun, tsc, Vite, Next.js, webpack, Flutter, .NET, Docker, pytest, Jest, Vitest, pip, Homebrew and `git push/pull/clone`.
+
+Limits:
+- It only sees work on this Mac, not cloud CI or SSH sessions.
+- It can't see whether a detected job failed, so it shows the done message either way.
+- Jobs shorter than about 1.5 seconds are ignored, as are dev servers and watch modes.
+
+Missing a tool? Add it to `classify` in [Watcher.swift](Watcher.swift), add a line to [test.sh](test.sh), and run `sh install.sh && sh test.sh`.
+
+## Failure detection in zsh (optional)
+
+To also show when a command fails, and to animate commits and merges, add this to `~/.zshrc`, then open a new terminal:
 
 ```sh
 source ~/.hop/hop.zsh
@@ -56,6 +77,8 @@ hop-run task sleep 5
 ```
 
 ## Animate Claude Code
+
+Builds are detected without this. The hooks add the pacing runner while Claude Code is working on a reply, and need `python3`, which comes with the Command Line Tools.
 
 Merge the `hooks` from [claude-hooks.json](claude-hooks.json) into `~/.claude/settings.json`. If you already have hooks, add these alongside them instead of replacing the file.
 

@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "$0")"
 APP="$HOME/Applications/Hop.app"
 mkdir -p "$APP/Contents/MacOS" "$HOME/.hop"
-swiftc -O -swift-version 5 main.swift Heads.swift -o "$APP/Contents/MacOS/Hop"
+swiftc -O -swift-version 5 main.swift Heads.swift Watcher.swift -o "$APP/Contents/MacOS/Hop"
 cat > "$APP/Contents/Info.plist" <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
